@@ -1,0 +1,96 @@
+{
+  "$schema_comment": "Copy to origin.json and fill in. Use this as the checklist when configuring a China-optimized CDN (CN2 GIA / CUPM / CMIN2) with Vercel as origin.",
+  "architecture": "cdn-origin-vercel",
+  "traffic_flow": "User(CN) → Your CDN (Americas entry) → HTTPS pull → Vercel (sfo1 / US West) → public/",
+
+  "vercel": {
+    "function_region": "sfo1",
+    "deploy_url_example": "https://YOUR_PROJECT.vercel.app",
+    "recommended_origin_host": {
+      "option_a_simple": "YOUR_PROJECT.vercel.app",
+      "option_b_better": "origin.yourdomain.com",
+      "option_b_steps": [
+        "1. In Vercel → Project → Settings → Domains: add origin.yourdomain.com",
+        "2. Point origin.yourdomain.com CNAME to cname.vercel-dns.com (or the value Vercel shows)",
+        "3. Do NOT put origin.yourdomain.com on the public CDN; only CDN nodes may pull it",
+        "4. Public site domain (www / apex) points ONLY to the CDN, not to Vercel"
+      ]
+    },
+    "notes": [
+      "Do not enable Vercel Deployment Protection / Password on production if CDN must pull anonymously",
+      "Keep cleanUrls on; CDN should request / and /course or /course.html the same as browsers"
+    ]
+  },
+
+  "cdn_origin_panel": {
+    "origin_protocol": "https",
+    "origin_address": "YOUR_PROJECT.vercel.app",
+    "origin_port": 443,
+    "origin_sni": "YOUR_PROJECT.vercel.app",
+    "origin_host_header": "YOUR_PROJECT.vercel.app",
+    "origin_pull_region_preference": "US West (LAX / SJC) — match CN2GIA/CUPM/CMIN2 landing",
+    "http2_to_origin": true,
+    "follow_redirects": false,
+    "verify_origin_ssl": true,
+    "websocket": false,
+    "gzip_brotli_at_edge": true
+  },
+
+  "dns": {
+    "public_site": {
+      "yourdomain.com": "CDN-required record (A/CNAME per vendor)",
+      "www.yourdomain.com": "CNAME → CDN"
+    },
+    "private_origin_optional": {
+      "origin.yourdomain.com": "CNAME → cname.vercel-dns.com (Vercel only, not on CDN)"
+    }
+  },
+
+  "cache_rules": [
+    {
+      "match": ["/img/*"],
+      "cdn_ttl_seconds": 2592000,
+      "browser_ttl_seconds": 604800,
+      "cache_key": "path only",
+      "ignore_query_string": true
+    },
+    {
+      "match": ["/js/*"],
+      "cdn_ttl_seconds": 604800,
+      "browser_ttl_seconds": 86400,
+      "cache_key": "path only",
+      "ignore_query_string": true
+    },
+    {
+      "match": ["/", "/index.html", "/course", "/course.html", "/*.html"],
+      "cdn_ttl_seconds": 120,
+      "browser_ttl_seconds": 0,
+      "cache_key": "path only",
+      "ignore_query_string": true,
+      "note": "Short HTML TTL so content updates show up without manual purge every time"
+    }
+  ],
+
+  "purge": {
+    "after_html_change": ["/", "/index.html", "/course", "/course.html"],
+    "after_asset_change": ["/img/*", "/js/*"],
+    "tip": "After git deploy to Vercel finishes, purge HTML on CDN first; assets can wait if filenames change"
+  },
+
+  "health_check_optional": {
+    "path": "/",
+    "expected_status": [200],
+    "interval_seconds": 60,
+    "from_region": "US West"
+  },
+
+  "checklist_go_live": [
+    "Vercel project deployed; open https://YOUR_PROJECT.vercel.app works",
+    "regions is sfo1 in vercel.json (US West origin)",
+    "CDN origin HTTPS + Host/SNI = Vercel host",
+    "Public DNS → CDN only (not dual-resolved to Vercel)",
+    "curl -I https://yourdomain.com/  shows CDN hit headers after warm-up",
+    "curl -I https://yourdomain.com/img/zd.webp  long cache / HIT",
+    "WeChat/QQ in-app browser still blocked by page JS (expected)"
+  ]
+}

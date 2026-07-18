@@ -1,0 +1,13 @@
+{
+  "name": "fengguo-vpp",
+  "private": true,
+  "version": "1.0.0",
+  "description": "疯果VPP static landing and tutorial site",
+  "scripts": {
+    "build": "node -e \"console.log('Static site: nothing to build (publish public/)');\"",
+    "start": "npx --yes serve public -l 3000"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

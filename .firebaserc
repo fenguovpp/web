@@ -1,0 +1,15 @@
+{
+  "projects": {
+    "default": "dxfgvpp"
+  },
+  "targets": {
+    "dxfgvpp": {
+      "hosting": {
+        "dxfg": [
+          "dxfg"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}

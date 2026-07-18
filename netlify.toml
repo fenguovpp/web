@@ -1,0 +1,31 @@
+# Netlify — static site from /public
+# If you use Netlify as origin behind the same China CDN, mirror Vercel cache policy.
+
+[build]
+  command = "npm run build"
+  publish = "public"
+
+[build.environment]
+  NODE_VERSION = "18"
+  NPM_FLAGS = "--ignore-scripts"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "SAMEORIGIN"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Cache-Control = "public, max-age=0, s-maxage=120, stale-while-revalidate=600"
+    CDN-Cache-Control = "public, s-maxage=120, stale-while-revalidate=600"
+
+[[headers]]
+  for = "/js/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400"
+    CDN-Cache-Control = "public, s-maxage=604800, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800, s-maxage=2592000, stale-while-revalidate=86400"
+    CDN-Cache-Control = "public, s-maxage=2592000, stale-while-revalidate=86400"
