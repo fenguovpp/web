@@ -17,7 +17,6 @@
 
 - 线路测速（`fetch` + `no-cors`），自动高亮最低延迟线路
 - 教程页按设备切换图文清晰度（移动端 WebP / 桌面高清 JPG）
-- 教程页可选禁用开发者工具（`public/js/disable-devtool.js`）
 - 在线客服入口（Tawk.to）
 
 ---
@@ -29,9 +28,7 @@
 ├── public/                      # 站点根目录（三平台统一发布）
 │   ├── index.html               # 首页：下单通道
 │   ├── course.html              # 使用教程
-│   ├── img/                     # 教程截图
-│   └── js/
-│       └── disable-devtool.js
+│   └── img/                     # 教程截图
 ├── cdn/
 │   └── origin.example.json      # CDN 回源 Vercel 配置模板 / 上线清单
 ├── package.json                 # 本地预览与空构建脚本
