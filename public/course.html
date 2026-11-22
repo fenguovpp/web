@@ -3,29 +3,55 @@
 
 <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>使用教程</title>
-    <link rel="icon"
-        href="https://hk.gh-proxy.org/https://github.com/womingxiaozu/img/blob/46582166b6c926b8897781ec1f957d90eb6c725b/img/feng.ico"
-        type="image/x-icon" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- 引入 Google 字体 -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap"
-        rel="stylesheet">
+    <title>客户端使用教程与配置指南 - 疯果VPP</title>
+    <meta name="theme-color" content="#f3f4f6" />
+    <meta name="description" content="疯果VPP全平台客户端配置使用教程，包含 iPhone/iPad (小火箭、Karing)、Android、Mac (M芯片/Intel) 及 Windows 设备详细图文指引与客户端软件下载。" />
+    <meta name="keywords" content="疯果VPP教程,Karing配置,Shadowrocket教程,小火箭使用教程,iOS客户端,Windows客户端,Mac客户端" />
+    <meta name="robots" content="index, follow" />
+    <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+    <link rel="canonical" href="https://xx.vppn.top/course.html" />
+
+    <!-- Open Graph / 社交与搜索引擎预览 -->
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="客户端使用教程与配置指南 - 疯果VPP" />
+    <meta property="og:description" content="疯果VPP全平台客户端配置使用教程，包含 iPhone/iPad、Android、Mac 及 Windows 设备详细图文指引与客户端软件下载。" />
+    <meta property="og:url" content="https://xx.vppn.top/course.html" />
+    <meta property="og:image" content="https://xx.vppn.top/img/fg.jpg" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="客户端使用教程与配置指南 - 疯果VPP" />
+    <meta name="twitter:description" content="疯果VPP全平台客户端配置使用教程，包含 iPhone/iPad、Android、Mac 及 Windows 设备详细图文指引与客户端软件下载。" />
+
+    <link rel="icon" href="./img/fg.jpg" type="image/jpeg" />
+
+    <!-- 结构化数据 (Schema.org) 加速 Bing 索引理解 -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "HowTo",
+      "name": "疯果VPP客户端配置使用指南",
+      "description": "全平台设备（iOS、Android、macOS、Windows）配置与连接指南。",
+      "url": "https://xx.vppn.top/course.html"
+    }
+    </script>
+
+    <script src="./js/disable-devtool.js"></script>
+    <script>
+        if (typeof DisableDevtool !== 'undefined') {
+            DisableDevtool({
+                ondevtoolopen: () => alert('禁止使用F12开发者工具')
+            });
+        }
+    </script>
 
     <style>
         :root {
-            --primary: #6366f1;
-            --primary-hover: #4f46e5;
-            --bg-gradient: radial-gradient(circle at top right, #e0e7ff 0%, #f8fafc 40%, #f1f5f9 100%);
-            --card-bg: rgba(255, 255, 255, 0.7);
-            --card-border: rgba(255, 255, 255, 0.8);
-            --text-main: #1e293b;
-            --text-muted: #64748b;
-            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+            --bg: #f3f4f6;
+            --card-bg: rgba(255, 255, 255, 0.88);
+            --text-primary: #111827;
+            --text-secondary: #6b7280;
+            --accent: #4f46e5;
         }
 
         * {
@@ -34,208 +60,237 @@
         }
 
         body {
-            font-family: 'Inter', "PingFang SC", "SF Pro Display", system-ui, -apple-system, sans-serif;
+            font-family: "PingFang SC", "SF Pro Display",
+                -apple-system, BlinkMacSystemFont, sans-serif;
             margin: 0;
             min-height: 100vh;
-            background: var(--bg-gradient);
-            background-attachment: fixed;
-            color: var(--text-main);
+            background:
+                radial-gradient(circle at top, #e5edff 0%, #f9fafb 60%, #e5e7eb 100%);
+            color: var(--text-primary);
             display: flex;
             flex-direction: column;
             align-items: center;
-            padding: 60px 20px 80px;
-            line-height: 1.5;
+            padding: 36px 16px 50px;
+            overflow-x: hidden;
         }
 
         .container {
             width: 100%;
-            max-width: 520px;
-            animation: fadeIn 0.8s ease-out;
+            max-width: 480px;
         }
 
-        @keyframes fadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px);
-            }
-
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
+        /* 顶部区域 */
 
         header {
             text-align: center;
-            margin-bottom: 40px;
+            margin-bottom: 30px;
         }
 
-        .brand-icon {
-            font-size: 48px;
-            margin-bottom: 16px;
-            display: inline-block;
-            filter: drop-shadow(0 4px 6px rgba(99, 102, 241, 0.2));
+        .header-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 13px;
+            border-radius: 99px;
+            font-size: 12px;
+            font-weight: 500;
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.7);
+            margin-bottom: 12px;
+            color: var(--accent);
+        }
+
+        .header-pill::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
         }
 
         h1 {
-            font-family: 'Outfit', sans-serif;
-            margin: 0 0 12px;
-            font-size: 32px;
+            margin: 0 0 9px;
+            font-size: 27px;
             font-weight: 700;
-            background: linear-gradient(135deg, #4f46e5 0%, #818cf8 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: -0.02em;
+            letter-spacing: 0.5px;
         }
 
         .subtitle {
-            font-size: 15px;
-            color: var(--text-muted);
-            max-width: 320px;
-            margin: 0 auto;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
         }
+
+        /* 分类标题 */
 
         .section-title {
-            font-size: 12px;
-            font-weight: 700;
-            color: #94a3b8;
-            margin: 32px 12px 12px;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
             display: flex;
             align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            font-weight: 650;
+            color: #64748b;
+            margin: 25px 8px 11px;
+            letter-spacing: 0.4px;
         }
 
-        .section-title::after {
+        .section-title::before {
             content: "";
-            flex: 1;
-            height: 1px;
-            background: linear-gradient(to right, rgba(148, 163, 184, 0.2), transparent);
-            margin-left: 12px;
+            width: 3px;
+            height: 14px;
+            background: #6366f1;
+            border-radius: 5px;
         }
 
-        .nav-grid {
-            display: grid;
-            gap: 12px;
-        }
+        /* 导航卡片 */
 
         .nav-item {
             display: flex;
             align-items: center;
-            padding: 18px;
+            padding: 15px 16px;
             background: var(--card-bg);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            border-radius: 17px;
+            margin-bottom: 10px;
+            text-decoration: none;
+            color: var(--text-primary);
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.025);
+            transition:
+                transform 0.2s ease,
+                background 0.2s ease,
+                box-shadow 0.2s ease;
             backdrop-filter: blur(12px);
             -webkit-backdrop-filter: blur(12px);
-            border: 1px solid var(--card-border);
-            border-radius: 20px;
-            text-decoration: none;
-            color: var(--text-main);
-            box-shadow: var(--shadow-sm);
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .nav-item::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, transparent 100%);
-            opacity: 0;
-            transition: opacity 0.3s;
         }
 
         .nav-item:hover {
-            transform: translateY(-3px) scale(1.01);
+            transform: translateY(-2px);
             background: #fff;
-            box-shadow: var(--shadow-lg);
-            border-color: rgba(99, 102, 241, 0.2);
-        }
-
-        .nav-item:hover::before {
-            opacity: 1;
+            box-shadow: 0 9px 20px rgba(15, 23, 42, 0.07);
         }
 
         .nav-item:active {
-            transform: translateY(-1px) scale(0.99);
+            transform: scale(0.985);
         }
 
         .icon-box {
-            width: 48px;
-            height: 48px;
-            border-radius: 14px;
-            background: linear-gradient(135deg, #f5f3ff 0%, #e0e7ff 100%);
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #e0e7ff 0%, #eff6ff 100%);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 24px;
-            margin-right: 16px;
+            font-size: 21px;
+            margin-right: 14px;
             flex-shrink: 0;
-            box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.8);
         }
 
         .nav-content {
             flex: 1;
-            z-index: 1;
+            min-width: 0;
         }
 
         .nav-title {
-            font-size: 16px;
+            font-size: 15px;
             font-weight: 600;
-            margin-bottom: 2px;
+            margin-bottom: 4px;
+            line-height: 1.4;
         }
 
         .nav-desc {
-            font-size: 13px;
-            color: var(--text-muted);
+            font-size: 12px;
+            color: #64748b;
+            line-height: 1.5;
         }
 
         .nav-arrow {
             color: #cbd5e1;
-            transition: transform 0.3s;
-            z-index: 1;
+            flex-shrink: 0;
+            margin-left: 8px;
         }
 
-        .nav-item:hover .nav-arrow {
-            transform: translateX(4px);
-            color: var(--primary);
-        }
+        /* 底部区域 */
 
         .footer-tip {
-            margin-top: 48px;
-            padding: 20px;
+            margin-top: 26px;
             text-align: center;
-            font-size: 13px;
-            color: var(--text-muted);
-            border-top: 1px dashed rgba(148, 163, 184, 0.2);
+            font-size: 12px;
+            color: #9ca3af;
+            line-height: 1.7;
         }
 
-        .badge {
-            font-size: 10px;
-            padding: 2px 6px;
-            border-radius: 6px;
-            background: #f1f5f9;
-            color: #64748b;
-            margin-left: 8px;
-            vertical-align: middle;
-            font-weight: 500;
+        .footer-links {
+            margin-top: 21px;
+            display: flex;
+            justify-content: center;
         }
 
-        /* 移动端适配优化 */
-        @media (max-width: 480px) {
+        .footer-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 12px 29px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #fff;
+            background: linear-gradient(135deg, #0A84FF 0%, #5E5CE6 100%);
+            border-radius: 999px;
+            text-decoration: none;
+            box-shadow: 0 7px 18px rgba(37, 99, 235, 0.28);
+            transition: all 0.2s ease;
+        }
+
+        .footer-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 22px rgba(37, 99, 235, 0.38);
+        }
+
+        .footer-btn:active {
+            transform: scale(0.98);
+        }
+
+        .footer-bottom {
+            margin-top: 23px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 12px;
+            line-height: 1.7;
+        }
+
+        /* 小屏幕适配 */
+
+        @media (max-width: 380px) {
             body {
-                padding-top: 40px;
+                padding: 28px 13px 40px;
             }
 
             h1 {
-                font-size: 28px;
+                font-size: 25px;
             }
 
             .nav-item {
-                padding: 16px;
+                padding: 13px;
+            }
+
+            .nav-title {
+                font-size: 14px;
+            }
+
+            .icon-box {
+                width: 39px;
+                height: 39px;
+                margin-right: 12px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            *,
+            *::before,
+            *::after {
+                transition: none !important;
             }
         }
     </style>
@@ -243,215 +298,163 @@
 
 <body>
     <div class="container">
+
+        <!-- 顶部标题 -->
         <header>
+            <div class="header-pill">配置指引</div>
+
             <h1>使用教程</h1>
-            <div class="subtitle">永不失联，为了自由的网络。请根据您的设备选择配置指南。</div>
+
+            <div class="subtitle">
+                永不失联，为了自由的网络<br>
+                请根据您的设备选择对应的配置指南
+            </div>
         </header>
 
+        <!-- iPhone / iPad -->
         <div class="section-title">iPhone / iPad</div>
-        <div class="nav-grid">
-            <a href="./img/zd.webp" class="nav-item ios-rocket" target="_blank">
-                <div class="icon-box">🍎</div>
-                <div class="nav-content">
-                    <div class="nav-title">iPhone 教程 - Shadowrocket</div>
-                    <div class="nav-desc">查看 iOS 设备详细配置图文</div>
-                </div>
-                <svg class="nav-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 18l6-6-6-6" />
-                </svg>
-            </a>
 
-            <a href="./img/ios-mac.jpg" class="nav-item" target="_blank">
-                <div class="icon-box">🚀</div>
-                <div class="nav-content">
-                    <div class="nav-title">iPhone 教程 - Karing</div>
-                    <div class="nav-desc">iOS Karing 客户端配置指南</div>
-                </div>
-                <svg class="nav-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 18l6-6-6-6" />
-                </svg>
-            </a>
-        </div>
+        <a href="./img/zd.webp" class="nav-item image-link" data-image="ios" target="_blank" rel="noopener noreferrer">
+            <div class="icon-box">🍎</div>
+            <div class="nav-content">
+                <div class="nav-title">iPhone 使用教程</div>
+                <div class="nav-desc">查看 iOS 设备详细配置图文</div>
+            </div>
+            <svg class="nav-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6" />
+            </svg>
+        </a>
 
+
+        <a href="./img/apple.webp" class="nav-item" target="_blank" rel="noopener noreferrer">
+            <div class="icon-box">📱</div>
+            <div class="nav-content">
+                <div class="nav-title">iPhone 使用教程 - Karing</div>
+                <div class="nav-desc">iOS Karing 客户端配置指南</div>
+            </div>
+            <svg class="nav-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6" />
+            </svg>
+        </a>
+
+        <!-- Android -->
         <div class="section-title">Android</div>
-        <div class="nav-grid">
-            <a href="./img/andnmac.jpg" class="nav-item and-tutorial" target="_blank">
-                <div class="icon-box">🤖</div>
-                <div class="nav-content">
-                    <div class="nav-title">安卓使用教程</div>
-                    <div class="nav-desc">图文详细配置指南</div>
-                </div>
-                <svg class="nav-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 18l6-6-6-6" />
-                </svg>
-            </a>
 
-            <a id="download-android"
-                href="https://downloader.fenguo.icu/download/android"
-                class="nav-item" target="_blank">
-                <div class="icon-box">📥</div>
-                <div class="nav-content">
-                    <div class="nav-title">安卓软件下载 <span id="version-tag" class="badge">v1.2.17</span></div>
-                    <div class="nav-desc">点击下载 Karing 安卓客户端</div>
-                </div>
-                <svg class="nav-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 18l6-6-6-6" />
-                </svg>
-            </a>
-        </div>
+        <a href="./img/apple.webp" class="nav-item" target="_blank"
+            rel="noopener noreferrer">
+            <div class="icon-box">🤖</div>
+            <div class="nav-content">
+                <div class="nav-title">安卓使用教程</div>
+                <div class="nav-desc">查看 Android 设备配置图文</div>
+            </div>
+            <svg class="nav-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6" />
+            </svg>
+        </a>
 
+        <a href="https://downloader.fenguo.icu/download/android" class="nav-item" target="_blank"
+            rel="noopener noreferrer">
+            <div class="icon-box">📥</div>
+            <div class="nav-content">
+                <div class="nav-title">安卓软件下载</div>
+                <div class="nav-desc">点击下载安卓客户端</div>
+            </div>
+            <svg class="nav-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6" />
+            </svg>
+        </a>
+
+        <!-- Mac / Windows -->
         <div class="section-title">电脑端 (Mac / Windows)</div>
-        <div class="nav-grid">
-            <a href="./img/zd.webp" class="nav-item mac-m-tutorial" target="_blank">
-                <div class="icon-box">💻</div>
-                <div class="nav-content">
-                    <div class="nav-title">Mac (M系列芯片) 教程</div>
-                    <div class="nav-desc">安装 iPad 版 Shadowrocket</div>
-                </div>
-                <svg class="nav-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 18l6-6-6-6" />
-                </svg>
-            </a>
 
-            <a href="./img/ios-mac.jpg" class="nav-item" target="_blank">
-                <div class="icon-box">🍏</div>
-                <div class="nav-content">
-                    <div class="nav-title">Intel Mac 使用教程</div>
-                    <div class="nav-desc">Karing 客户端配置详情</div>
-                </div>
-                <svg class="nav-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 18l6-6-6-6" />
-                </svg>
-            </a>
+        <a href="./img/zd.webp" class="nav-item image-link" data-image="ios" target="_blank" rel="noopener noreferrer">
+            <div class="icon-box">💻</div>
+            <div class="nav-content">
+                <div class="nav-title">Mac (M 芯片) 教程</div>
+                <div class="nav-desc">安装 iPad 版小火箭</div>
+            </div>
+            <svg class="nav-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6" />
+            </svg>
+        </a>
 
-            <a id="download-mac"
-                href="https://downloader.fenguo.icu/download/macos"
-                class="nav-item" target="_blank">
-                <div class="icon-box">💾</div>
-                <div class="nav-content">
-                    <div class="nav-title">Intel Mac 软件下载</div>
-                    <div class="nav-desc">下载 Karing macOS 客户端</div>
-                </div>
-                <svg class="nav-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 18l6-6-6-6" />
-                </svg>
-            </a>
+        <a href="./img/andnmac2_v2.webp" class="nav-item" target="_blank"
+            rel="noopener noreferrer">
+            <div class="icon-box">🍏</div>
+            <div class="nav-content">
+                <div class="nav-title">Intel Mac 使用教程</div>
+                <div class="nav-desc">Karing 客户端配置指南</div>
+            </div>
+            <svg class="nav-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6" />
+            </svg>
+        </a>
 
-            <a href="./img/andnmac.jpg" class="nav-item win-tutorial" target="_blank">
-                <div class="icon-box">🖥️</div>
-                <div class="nav-content">
-                    <div class="nav-title">Windows 使用教程</div>
-                    <div class="nav-desc">通用客户端配置教程</div>
-                </div>
-                <svg class="nav-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 18l6-6-6-6" />
-                </svg>
-            </a>
+        <a href="https://downloader.fenguo.icu/download/macos" class="nav-item" target="_blank"
+            rel="noopener noreferrer">
+            <div class="icon-box">💾</div>
+            <div class="nav-content">
+                <div class="nav-title">Intel Mac 软件下载</div>
+                <div class="nav-desc">下载 macOS 客户端</div>
+            </div>
+            <svg class="nav-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6" />
+            </svg>
+        </a>
 
-            <a id="download-win"
-                href="https://downloader.fenguo.icu/download/windows"
-                class="nav-item" target="_blank">
-                <div class="icon-box">💾</div>
-                <div class="nav-content">
-                    <div class="nav-title">Windows 软件下载</div>
-                    <div class="nav-desc">下载 Karing Windows 客户端</div>
-                </div>
-                <svg class="nav-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                    stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M9 18l6-6-6-6" />
-                </svg>
-            </a>
-        </div>
+        <a href="./img/andnmac2_v2.webp" class="nav-item" target="_blank"
+            rel="noopener noreferrer">
+            <div class="icon-box">🖥️</div>
+            <div class="nav-content">
+                <div class="nav-title">Windows 使用教程</div>
+                <div class="nav-desc">通用客户端配置教程</div>
+            </div>
+            <svg class="nav-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6" />
+            </svg>
+        </a>
 
+        <a href="https://downloader.fenguo.icu/download/windows" class="nav-item" target="_blank"
+            rel="noopener noreferrer">
+            <div class="icon-box">💾</div>
+            <div class="nav-content">
+                <div class="nav-title">Windows 软件下载</div>
+                <div class="nav-desc">下载 Windows 客户端</div>
+            </div>
+            <svg class="nav-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18l6-6-6-6" />
+            </svg>
+        </a>
+
+        <!-- 底部提示 -->
         <div class="footer-tip">
-            💡 温馨提示：如下载速度较慢，请尝试切换网络环境或开启代理。
+            💡 温馨提示：如下载速度较慢，请尝试切换网络环境
         </div>
+
+        <!-- 返回下单通道 -->
+        <div class="footer-links">
+            <a href="./index.html" class="footer-btn">
+                <span>←</span>
+                返回下单通道
+            </a>
+        </div>
+
+        <footer class="footer-bottom">
+            <div>© 2026 疯果VPP。保留所有权利。</div>
+            <div>本网站由香港公司运营，面向香港、韩国、新加坡、日本和美国的用户。</div>
+        </footer>
+
     </div>
 
-    <script>
-        (function () {
-            // 配置链接常量 (本地路径)
-            const LINKS = {
-                IOS_WEBP: "./img/zd.webp",
-                IOS_JPG: "./img/zd.jpg",
-                UNI_NORMAL: "./img/andnmac.jpg",
-                UNI_HD: "./img/andnmac2.jpg"
-            };
-
-            const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent);
-
-            if (!isMobile) {
-                console.log('检测到 PC 端，优化图片质量...');
-
-                // 替换 iOS/Mac M 教程图片 (WebP -> JPG)
-                document.querySelectorAll('.ios-rocket, .mac-m-tutorial').forEach(link => {
-                    if (link.getAttribute('href') === LINKS.IOS_WEBP) {
-                        link.href = LINKS.IOS_JPG;
-                    }
-                });
-
-                // 替换安卓/Windows 教程图片 (Normal -> HD)
-                document.querySelectorAll('.and-tutorial, .win-tutorial').forEach(link => {
-                    if (link.getAttribute('href') === LINKS.UNI_NORMAL) {
-                        link.href = LINKS.UNI_HD;
-                    }
-                });
-            }
-        })();
-
-        // 自动获取 Karing 最新版本逻辑
-        (async function fetchLatestKaring() {
-            const PROXY = "https://gh-proxy.org/";
-            const API_URL = "https://hk.gh-proxy.org/https://api.github.com/repos/KaringX/karing/releases/latest";
-
-            try {
-                const response = await fetch(API_URL);
-                const data = await response.json();
-
-                // 容错处理：如果遇到 API 限流或无资产数据，直接中断更新
-                if (!data || !data.tag_name || !data.assets) {
-                    throw new Error(data.message || "未能获取完整的发布信息");
-                }
-
-                const version = data.tag_name;
-                const assets = data.assets;
-
-                // 更新版本标签
-                const versionTag = document.getElementById('version-tag');
-                if (versionTag) versionTag.innerText = version;
-
-                // 匹配规则
-                const patterns = {
-                    android: /android_arm\.apk$/,
-                    mac: /macos_universal\.dmg$/,
-                    win: /windows_x64\.exe$/
-                };
-
-                assets.forEach(asset => {
-                    const url = PROXY + asset.browser_download_url;
-                    if (patterns.android.test(asset.name)) {
-                        document.getElementById('download-android').href = url;
-                    } else if (patterns.mac.test(asset.name)) {
-                        document.getElementById('download-mac').href = url;
-                    } else if (patterns.win.test(asset.name)) {
-                        document.getElementById('download-win').href = url;
-                    }
-                });
-
-                console.log('Karing 最新版本已同步:', version);
-            } catch (error) {
-                console.error('无法获取 Karing 最新版本:', error);
-            }
-        })();
-    </script>
 </body>
 
 </html>

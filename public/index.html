@@ -1,80 +1,48 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
-
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>疯果VPP</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>疯果VPP - 官方安全通道与实时网络导航</title>
+  <meta name="description" content="疯果VPP官方安全导航平台，提供多条高速备用下单通道，自动测试当前网络延迟并智能推荐最优线路，提供全天候在线客服与使用配置教程。" />
+  <meta name="keywords" content="疯果VPP,疯果安全导航,疯果下单通道,延迟测速,网络测速,疯果官网" />
+  <meta name="robots" content="index, follow" />
+  <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+  <link rel="canonical" href="https://xx.vppn.top/" />
+  
+  <!-- Open Graph / 社交与搜索引擎预览 -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="疯果VPP - 官方安全通道与实时网络导航" />
+  <meta property="og:description" content="疯果VPP官方安全导航平台，提供多条高速备用下单通道，自动测试当前网络延迟并智能推荐最优线路。" />
+  <meta property="og:url" content="https://xx.vppn.top/" />
+  <meta property="og:image" content="https://xx.vppn.top/img/fg.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="疯果VPP - 官方安全通道与实时网络导航" />
+  <meta name="twitter:description" content="疯果VPP官方安全导航平台，提供多条高速备用下单通道，自动测试当前网络延迟并智能推荐最优线路。" />
 
+  <link rel="icon" href="./img/fg.jpg" type="image/jpeg" />
+
+  <!-- 结构化数据 (Schema.org) 加速 Bing 索引理解 -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "疯果VPP",
+    "url": "https://xx.vppn.top/",
+    "description": "疯果VPP官方安全导航平台，提供多条高速备用下单通道与实时延迟测速。"
+  }
+  </script>
   <script>
-    (function () {
+    (function() {
       var ua = navigator.userAgent.toLowerCase();
       var isWeChat = ua.includes('micromessenger');
-      var isQQ = ua.includes('qq/') || ua.includes('QQTheme') || ua.includes('qqbrowser');
-
-      if (isWeChat || isQQ) {
-        // 如果是内嵌浏览器，立即覆盖页面内容为提示页
-        document.write(`
-          <!DOCTYPE html>
-          <html lang="zh-CN">
-          <head>
-            <meta charset="UTF-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-            <title>系统提示</title>
-            <style>
-              :root { --bg: #f3f4f6; --card-bg: rgba(255, 255, 255, 0.92); --card-border: rgba(15, 23, 42, 0.08); --text-primary: #111827; --text-secondary: #6b7280; --primary-gradient: linear-gradient(135deg, #0A84FF 0%, #5E5CE6 100%); }
-              * { box-sizing: border-box; }
-              body { font-family: "PingFang SC", "SF Pro Display", -apple-system, BlinkMacSystemFont, sans-serif; margin: 0; min-height: 100vh; background: radial-gradient(circle at top, #e5edff 0%, #f9fafb 60%, #e5e7eb 100%); color: var(--text-primary); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 16px; overflow: hidden; position: relative; }
-              .noise-layer { position: fixed; inset: 0; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='noStitch' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"); mix-blend-mode: soft-light; pointer-events: none; z-index: -1; }
-              .card { width: 100%; max-width: 360px; background: var(--card-bg); border-radius: 26px; padding: 24px 22px 20px; border: 1px solid var(--card-border); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.5); text-align: center; animation: cardIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1); }
-              .icon-wrap { width: 52px; height: 52px; border-radius: 18px; background: var(--primary-gradient); display: flex; align-items: center; justify-content: center; margin: 4px auto 14px; box-shadow: 0 10px 22px rgba(37, 99, 235, 0.45); }
-              .pill { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; font-size: 11px; color: var(--text-secondary); border: 1px solid rgba(148, 163, 184, 0.4); background: rgba(249, 250, 251, 0.9); margin-bottom: 8px; }
-              .title { font-size: 18px; font-weight: 600; margin-bottom: 8px; letter-spacing: 0.2px; }
-              .desc { font-size: 14px; color: var(--text-secondary); line-height: 1.7; margin-bottom: 16px; }
-              .desc .highlight { color: #111827; font-weight: 600; }
-              .steps { font-size: 13px; color: var(--text-secondary); text-align: left; margin: 0 auto 16px; max-width: 280px; line-height: 1.7; }
-              .steps li { margin-bottom: 4px; }
-              .btn-row { display: flex; flex-direction: column; gap: 8px; }
-              .btn-main { border-radius: 999px; padding: 10px 14px; border: none; outline: none; font-size: 15px; font-weight: 500; color: #fff; background-image: var(--primary-gradient); box-shadow: 0 8px 18px rgba(37, 99, 235, 0.45); }
-              .btn-secondary { border-radius: 999px; padding: 9px 12px; font-size: 13px; color: var(--text-secondary); background: #f9fafb; border: 1px solid rgba(209, 213, 219, 0.9); }
-              @keyframes cardIn { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-            </style>
-          </head>
-          <body>
-            <div class="noise-layer"></div>
-            <div class="card">
-              <div class="icon-wrap">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="12" cy="12" r="9"></circle>
-                  <polygon points="15.5 8.5 13.6 13.6 8.5 15.5 10.4 10.4 15.5 8.5"></polygon>
-                </svg>
-              </div>
-              <div class="pill">系统提示</div>
-              <div class="title">当前环境不支持</div>
-              <div class="desc">
-                检测到您正在使用 <span class="highlight">微信或 QQ 内置浏览器</span> 访问。<br>
-                为了保障支付安全和稳定，本页面暂不支持在当前环境中打开。
-              </div>
-              <ul class="steps">
-                <li>1. 复制当前页面链接；</li>
-                <li>2. 打开手机自带浏览器（如 Safari / 系统浏览器）；</li>
-                <li>3. 在地址栏粘贴链接并访问。</li>
-              </ul>
-              <div class="btn-row">
-                <button class="btn-main">请复制链接到浏览器打开</button>
-                <div class="btn-secondary">如仍有问题，可在浏览器中联系在线客服</div>
-              </div>
-            </div>
-          </body>
-          </html>
-        `);
-        document.close();
-        // 阻止后续页面渲染
-        throw new Error("Redirected to warning page");
+      var isQQ = ua.includes('qq/') || ua.includes('qqtheme') || ua.includes('qqbrowser') || ua.includes('mqqbrowser');
+      window.isBlockedEnv = isWeChat || isQQ;
+      if (window.isBlockedEnv) {
+        document.documentElement.classList.add('is-blocked');
       }
     })();
   </script>
-
   <style>
     :root {
       --bg: #f3f4f6;
@@ -85,47 +53,99 @@
       --primary-gradient: linear-gradient(135deg, #0A84FF 0%, #5E5CE6 100%);
       --accent-soft: #e5edff;
     }
-
-    * {
-      box-sizing: border-box;
-    }
-
+    * { box-sizing: border-box; }
     body {
       font-family: "PingFang SC", "SF Pro Display", -apple-system, BlinkMacSystemFont, sans-serif;
-      margin: 0;
-      min-height: 100vh;
+      margin: 0; min-height: 100vh;
       background: radial-gradient(circle at top, #e5edff 0%, #f9fafb 60%, #e5e7eb 100%);
       color: var(--text-primary);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 40px 18px 26px;
-      overflow-x: hidden;
-      position: relative;
+      display: flex; flex-direction: column; align-items: center;
+      padding: 40px 18px 26px; overflow-x: hidden; position: relative;
     }
-
     .noise-layer {
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='noStitch' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E");
-      mix-blend-mode: soft-light;
-      pointer-events: none;
-      z-index: -1;
+      mix-blend-mode: soft-light; pointer-events: none; z-index: -1;
     }
+    .container { width: 100%; max-width: 420px; z-index: 1; }
+    header { margin-bottom: 24px; text-align: center; animation: fadeInDown 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
+    .title-pill { display: inline-flex; align-items: center; justify-content: center; padding: 3px 10px; border-radius: 999px; font-size: 11px; color: var(--text-secondary); border: 1px solid rgba(148, 163, 184, 0.4); background: rgba(249, 250, 251, 0.95); margin-bottom: 8px; }
+    h1 { font-size: 28px; font-weight: 600; margin: 0; background: linear-gradient(to bottom, #111827 40%, #4b5563 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; letter-spacing: 0.3px; }
+    .subtitle { font-size: 13px; color: var(--text-secondary); margin-top: 8px; font-weight: 400; }
+    .nav-group { display: flex; flex-direction: column; gap: 12px; animation: fadeInUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s backwards; }
+    .nav-item { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; background: var(--card-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--card-border); border-radius: 20px; text-decoration: none; color: var(--text-primary); overflow: hidden; transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1); box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08); }
+    .nav-item::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.45), transparent); opacity: 0.6; }
+    .nav-item:active { transform: scale(0.98); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14); }
+    .nav-content { display: flex; align-items: center; gap: 12px; }
+    .nav-icon { width: 32px; height: 32px; border-radius: 12px; background: var(--accent-soft); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+    .nav-text-main {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+      font-size: 15px;
+      font-weight: 500;
+      line-height: 1;
+    }
+    .nav-text-main > * { vertical-align: baseline; }
+    .nav-text-sub { font-size: 11px; color: var(--text-secondary); margin-top: 2px; }
+    .nav-right { display: flex; align-items: center; gap: 8px; font-size: 11px; color: var(--text-secondary); white-space: nowrap; }
+    .latency-label { font-size: 11px; padding: 2px 6px; border-radius: 999px; background: #eef2ff; color: #4f46e5; }
+    .nav-arrow { opacity: 0.45; font-size: 13px; color: #9ca3af; }
+    .tag-recommend { position: absolute; top: 10px; right: 12px; font-size: 10px; padding: 2px 8px; border-radius: 999px; background: #f97316; color: #fff; box-shadow: 0 4px 10px rgba(248, 113, 113, 0.4); display: none; }
+    .nav-item.recommended { border-color: rgba(248, 113, 22, 0.4); box-shadow: 0 12px 26px rgba(248, 113, 22, 0.28); }
+    .footer-links { margin-top: 22px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; animation: fadeInUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s backwards; }
+    .footer-btn { padding: 12px 24px; font-size: 16px; color: var(--text-secondary); background: #f9fafb; border-radius: 999px; text-decoration: none; border: 1px solid rgba(209, 213, 219, 0.9); transition: all 0.2s; }
+    .footer-btn:hover { background: #e5edff; color: #111827; border-color: #93c5fd; }
+    .footer-bottom { margin-top: 23px; text-align: center; color: var(--text-secondary); font-size: 12px; line-height: 1.7; }
+    .line-number {
+      display: inline-block;
+      font-size: clamp(15px, 3.5vw, 19px);
+      font-weight: 700;
+      line-height: 1;
+      margin-left: 0;
+      vertical-align: baseline;
+      color: inherit;
+      transform: none;
+    }
+    .line-number.emphasize { color: #111827; }
 
-    .container {
+    /* 微信/QQ 拦截卡片样式 */
+    #warning-card { display: none; }
+    html.is-blocked body {
+      justify-content: center;
+      padding: 32px 16px;
+      overflow-y: auto;
+    }
+    html.is-blocked #main-container {
+      display: none !important;
+    }
+    html.is-blocked #warning-card {
+      display: block;
       width: 100%;
-      max-width: 420px;
-      z-index: 1;
-    }
-
-    header {
-      margin-bottom: 24px;
+      max-width: 360px;
+      background: rgba(255, 255, 255, 0.94);
+      border-radius: 26px;
+      padding: 24px 22px 20px;
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.12), 0 0 0 1px rgba(255, 255, 255, 0.5);
       text-align: center;
-      animation: fadeInDown 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+      animation: cardIn 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+      z-index: 2;
     }
-
-    .title-pill {
+    .warning-icon-wrap {
+      width: 52px;
+      height: 52px;
+      border-radius: 18px;
+      background: var(--primary-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 4px auto 14px;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, 0.45);
+    }
+    .warning-pill {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -134,259 +154,102 @@
       font-size: 11px;
       color: var(--text-secondary);
       border: 1px solid rgba(148, 163, 184, 0.4);
-      background: rgba(249, 250, 251, 0.95);
+      background: rgba(249, 250, 251, 0.9);
       margin-bottom: 8px;
     }
-
-    h1 {
-      font-size: 28px;
+    .warning-title {
+      font-size: 18px;
       font-weight: 600;
-      margin: 0;
-      background: linear-gradient(to bottom, #111827 40%, #4b5563 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      letter-spacing: 0.3px;
+      margin-bottom: 8px;
+      letter-spacing: 0.2px;
     }
-
-    .subtitle {
+    .warning-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 16px;
+    }
+    .warning-desc .highlight { color: #111827; font-weight: 600; }
+    .warning-steps {
       font-size: 13px;
       color: var(--text-secondary);
-      margin-top: 8px;
-      font-weight: 400;
+      text-align: left;
+      margin: 0 auto 16px;
+      max-width: 280px;
+      line-height: 1.7;
     }
-
-    .nav-group {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      animation: fadeInUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.05s backwards;
-    }
-
-    .nav-item {
-      position: relative;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 16px 18px;
-      background: var(--card-bg);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      text-decoration: none;
-      color: var(--text-primary);
-      overflow: hidden;
-      transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
-      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
-    }
-
-    .nav-item::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.45), transparent);
-      opacity: 0.6;
-    }
-
-    .nav-item:active {
-      transform: scale(0.98);
-      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
-    }
-
-    .nav-content {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .nav-icon {
-      width: 32px;
-      height: 32px;
-      border-radius: 12px;
-      background: var(--accent-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 18px;
-    }
-
-    /* ------------- 调整：保持“下单网站”文字基线与序号基线对齐 ------------- */
-    .nav-text-main {
-      display: inline-flex;
-      align-items: baseline;
-      /* 使用 baseline 对齐，保证文字与数字的基线一致 */
-      gap: 6px;
-      /* 文字与序号间距 */
+    .warning-steps li { margin-bottom: 4px; }
+    .warning-btn-row { display: flex; flex-direction: column; gap: 8px; }
+    .warning-btn-main {
+      border-radius: 999px;
+      padding: 11px 14px;
+      border: none;
+      outline: none;
       font-size: 15px;
       font-weight: 500;
-      line-height: 1;
-      /* 统一行高，避免基线偏差 */
-    }
-
-    /* 子元素（文本与序号）都保证以 baseline 对齐 */
-    .nav-text-main>* {
-      vertical-align: baseline;
-    }
-
-    .nav-text-sub {
-      font-size: 11px;
-      color: var(--text-secondary);
-      margin-top: 2px;
-    }
-
-    .nav-right {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-size: 11px;
-      color: var(--text-secondary);
-      white-space: nowrap;
-    }
-
-    .latency-label {
-      font-size: 11px;
-      padding: 2px 6px;
-      border-radius: 999px;
-      background: #eef2ff;
-      color: #4f46e5;
-    }
-
-    .nav-arrow {
-      opacity: 0.45;
-      font-size: 13px;
-      color: #9ca3af;
-    }
-
-    .tag-recommend {
-      position: absolute;
-      top: 10px;
-      right: 12px;
-      font-size: 10px;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: #f97316;
       color: #fff;
-      box-shadow: 0 4px 10px rgba(248, 113, 113, 0.4);
-      display: none;
-    }
-
-    .nav-item.recommended {
-      border-color: rgba(248, 113, 22, 0.4);
-      box-shadow: 0 12px 26px rgba(248, 113, 22, 0.28);
-    }
-
-    .footer-links {
-      margin-top: 22px;
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-      animation: fadeInUp 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) 0.12s backwards;
-    }
-
-    .footer-btn {
-      padding: 12px 24px;
-      font-size: 16px;
-      color: var(--text-secondary);
-      background: #f9fafb;
-      border-radius: 999px;
-      text-decoration: none;
-      border: 1px solid rgba(209, 213, 219, 0.9);
+      background-image: var(--primary-gradient);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.45);
+      cursor: pointer;
       transition: all 0.2s;
     }
-
-    .footer-btn:hover {
-      background: #e5edff;
-      color: #111827;
-      border-color: #93c5fd;
+    .warning-btn-main:active { transform: scale(0.97); }
+    .warning-btn-secondary {
+      border-radius: 999px;
+      padding: 9px 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+      background: #f9fafb;
+      border: 1px solid rgba(209, 213, 219, 0.9);
+      text-decoration: none;
+      display: block;
+      transition: all 0.2s;
     }
+    .warning-btn-secondary:hover { color: #111827; background: #f3f4f6; }
 
-    /* ====== 设计级序号组件（替代 ①②③） ======
-    .num-circle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 1.3em;
-      height: 1.3em;
-      border-radius: 50%;
-      border: 2px solid currentColor;
-      font-size: .78em;
-      font-weight: 700;
-      line-height: 1;
-      transform: translateY(-0.02em);
-      box-sizing: border-box;
-    }
-
-（微调以匹配基线） ====== */
-    .line-number {
-      display: inline-block;
-      font-size: clamp(15px, 3.5vw, 19px);
-      font-weight: 700;
-      line-height: 1;
-      margin-left: 0;
-      /* 使用 gap 管理间距 */
-      vertical-align: baseline;
-      /* 确保与文字基线一致 */
-      color: inherit;
-      transform: none;
-      /* 不使用 translateY 微调，靠 baseline 对齐 */
-    }
-
-    .line-number.emphasize {
-      color: #111827;
-    }
-
-    @keyframes fadeInDown {
-      from {
-        opacity: 0;
-        transform: translateY(-18px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(24px);
-      }
-
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    @media (max-width: 360px) {
-      body {
-        padding-top: 30px;
-      }
-
-      .nav-item {
-        padding-inline: 14px;
-      }
-    }
+    @keyframes cardIn { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes fadeInDown { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+    @media (max-width: 360px) { body { padding-top: 30px; } .nav-item { padding-inline: 14px; } }
   </style>
 </head>
-
 <body>
   <div class="noise-layer"></div>
 
-  <div class="container">
+  <!-- 微信 / QQ 拦截提示卡片 -->
+  <div class="card" id="warning-card">
+    <div class="warning-icon-wrap">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="9"></circle>
+        <polygon points="15.5 8.5 13.6 13.6 8.5 15.5 10.4 10.4 15.5 8.5"></polygon>
+      </svg>
+    </div>
+    <div class="warning-pill">系统提示</div>
+    <div class="warning-title">当前环境不支持</div>
+    <div class="warning-desc">
+      检测到您正在使用 <span class="highlight">微信或 QQ 内置浏览器</span> 访问。<br>
+      为了保障支付安全和稳定，本页面暂不支持在当前环境中打开。
+    </div>
+    <ul class="warning-steps">
+      <li>1. 点击下方按钮复制链接；</li>
+      <li>2. 打开手机自带浏览器（如 Safari / 系统浏览器）；</li>
+      <li>3. 在地址栏粘贴链接并访问。</li>
+    </ul>
+    <div class="warning-btn-row">
+      <button class="warning-btn-main" id="btn-copy">点击复制链接到浏览器打开</button>
+      <a href="https://tawk.to/chat/66addd061601a2195ba04b79/1i4bieonn" class="warning-btn-secondary" target="_blank" rel="noopener noreferrer">如仍有问题，可在浏览器中联系在线客服</a>
+    </div>
+  </div>
+
+  <!-- 正常主内容容器 -->
+  <div class="container" id="main-container">
     <header>
       <div class="title-pill">疯果VPP · 安全导航</div>
       <h1>选择下单通道</h1>
       <div class="subtitle">已为你自动测试当前网络下各通道延迟，优先使用推荐线路</div>
     </header>
-
     <div class="nav-group">
-      <a href="https://ap.apnfenguo.top/" class="nav-item" target="_blank" data-line-id="line1">
+      <a href="https://ap.apnfenguo.top/" class="nav-item" target="_blank" rel="noopener noreferrer" data-line-id="line1">
         <span class="tag-recommend" data-tag-for="line1">推荐</span>
         <div class="nav-content">
           <div class="nav-icon">⚡️</div>
@@ -400,8 +263,7 @@
           <div class="nav-arrow">›</div>
         </div>
       </a>
-
-      <a href="https://www.payvpp.top/" class="nav-item" target="_blank" data-line-id="line2">
+      <a href="https://app.payvpp.top/" class="nav-item" target="_blank" rel="noopener noreferrer" data-line-id="line2">
         <span class="tag-recommend" data-tag-for="line2">推荐</span>
         <div class="nav-content">
           <div class="nav-icon">💎</div>
@@ -415,8 +277,7 @@
           <div class="nav-arrow">›</div>
         </div>
       </a>
-
-      <a href="https://d12hxyad88hkqn.cloudfront.net/" class="nav-item" target="_blank" data-line-id="line3">
+      <a href="https://d12hxyad88hkqn.cloudfront.net/" class="nav-item" target="_blank" rel="noopener noreferrer" data-line-id="line3">
         <span class="tag-recommend" data-tag-for="line3">推荐</span>
         <div class="nav-content">
           <div class="nav-icon">⚡️</div>
@@ -430,8 +291,7 @@
           <div class="nav-arrow">›</div>
         </div>
       </a>
-
-      <a href="https://app.fengguo.top/" class="nav-item" target="_blank" data-line-id="line4">
+      <a href="https://app.fengguo.top/" class="nav-item" target="_blank" rel="noopener noreferrer" data-line-id="line4">
         <span class="tag-recommend" data-tag-for="line4">推荐</span>
         <div class="nav-content">
           <div class="nav-icon">🛡️</div>
@@ -445,68 +305,155 @@
           <div class="nav-arrow">›</div>
         </div>
       </a>
+      <a href="https://vapn.netlify.app/" class="nav-item" target="_blank" rel="noopener noreferrer" data-line-id="line5">
+        <span class="tag-recommend" data-tag-for="line5">推荐</span>
+        <div class="nav-content">
+          <div class="nav-icon">🌊</div>
+          <div>
+            <div class="nav-text-main">下单网站 <span class="line-number">5</span></div>
+            <div class="nav-text-sub">备用下单入口</div>
+          </div>
+        </div>
+        <div class="nav-right">
+          <span class="latency-label" data-latency-id="line5">测试中…</span>
+          <div class="nav-arrow">›</div>
+        </div>
+      </a>
     </div>
-
     <div class="footer-links">
-      <a href="https://tawk.to/chat/66addd061601a2195ba04b79/1i4bieonn" class="footer-btn" target="_blank">在线客服</a>
-      <a href="/course.html" class="footer-btn" target="_blank">使用教程</a>
+      <a href="https://tawk.to/chat/66addd061601a2195ba04b79/1i4bieonn" class="footer-btn" target="_blank" rel="noopener noreferrer">在线客服</a>
+      <a href="./course.html" class="footer-btn" target="_blank" rel="noopener">使用教程</a>
     </div>
   </div>
 
+  <footer class="footer-bottom">
+    <div>© 2026 疯果VPP。保留所有权利。</div>
+    <div>本网站由香港公司运营，面向香港、韩国、新加坡、日本和美国的用户。</div>
+  </footer>
+
   <script>
-    // 3. 延迟测试逻辑 (保留原逻辑)
     (function () {
+      // 微信 / QQ 复制链接交互
+      const copyBtn = document.getElementById('btn-copy');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          const url = window.location.href;
+          const originalText = copyBtn.textContent;
+          function showSuccess() {
+            copyBtn.textContent = '✅ 链接已复制！请在浏览器中打开';
+            setTimeout(function () {
+              copyBtn.textContent = originalText;
+            }, 3000);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(showSuccess).catch(fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+          function fallbackCopy() {
+            const input = document.createElement('input');
+            input.setAttribute('readonly', '');
+            input.value = url;
+            input.style.position = 'absolute';
+            input.style.left = '-9999px';
+            input.style.top = (window.pageYOffset || document.documentElement.scrollTop) + 'px';
+            document.body.appendChild(input);
+            input.focus();
+            input.select();
+            input.setSelectionRange(0, input.value.length);
+            let success = false;
+            try {
+              success = document.execCommand('copy');
+            } catch (e) {
+              success = false;
+            }
+            document.body.removeChild(input);
+            if (success) {
+              showSuccess();
+            } else {
+              prompt('请长按复制以下链接并在浏览器中打开：', url);
+            }
+          }
+        });
+      }
+
+      // 如果当前是微信/QQ被拦截环境，不执行后台并发测速
+      if (window.isBlockedEnv) {
+        return;
+      }
+
       console.log('Payment center page loaded');
       const lines = [
         { id: 'line1', url: 'https://ap.apnfenguo.top/' },
-        { id: 'line2', url: 'https://www.payvpp.top/' },
+        { id: 'line2', url: 'https://app.payvpp.top/' },
         { id: 'line3', url: 'https://d12hxyad88hkqn.cloudfront.net/' },
         { id: 'line4', url: 'https://app.fengguo.top/' },
+        { id: 'line5', url: 'https://vapn.netlify.app/' },
       ];
-
-      function testLatency(line) {
+      const TIMEOUT_MS = 2500;
+      async function testLatency(line) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), TIMEOUT_MS);
         const start = performance.now();
-        // 仅探测连通性，mode: 'no-cors'
-        return fetch(line.url, { method: 'GET', mode: 'no-cors', cache: 'no-store' })
-          .then(() => {
-            const end = performance.now();
-            const latency = Math.round(end - start);
-            if (!isFinite(latency) || latency <= 0) return null;
-            return latency;
-          })
-          .catch(() => null);
+        try {
+          const separator = line.url.includes('?') ? '&' : '?';
+          const testUrl = line.url + separator + '_t=' + Date.now();
+          await fetch(testUrl, {
+            method: 'GET',
+            mode: 'no-cors',
+            cache: 'no-store',
+            signal: controller.signal
+          });
+          const end = performance.now();
+          const latency = Math.round(end - start);
+          return latency >= 0 ? latency : null;
+        } catch (err) {
+          return null;
+        } finally {
+          clearTimeout(timeoutId);
+        }
       }
-
       async function runTests() {
         const results = {};
         for (const line of lines) {
           const el = document.querySelector('[data-latency-id="' + line.id + '"]');
           if (el) el.textContent = '测试中…';
         }
-
-        await Promise.all(lines.map(async (line) => {
-          const latency = await testLatency(line);
-          results[line.id] = latency;
-
-          const labelEl = document.querySelector('[data-latency-id="' + line.id + '"]');
-          if (!labelEl) return;
-
-          if (latency === null) {
-            labelEl.textContent = '不可用';
-            labelEl.style.background = '#fee2e2';
-            labelEl.style.color = '#b91c1c';
-          } else {
-            labelEl.textContent = latency + ' ms';
-          }
-        }));
-
-        // 选出最优线路
+        const chunkSize = 2;
+        for (let i = 0; i < lines.length; i += chunkSize) {
+          const batch = lines.slice(i, i + chunkSize);
+          await Promise.all(batch.map(async (line) => {
+            const latency = await testLatency(line);
+            results[line.id] = latency;
+            const labelEl = document.querySelector('[data-latency-id="' + line.id + '"]');
+            if (!labelEl) return;
+            if (latency === null) {
+              labelEl.style.display = 'none';
+            } else {
+              labelEl.textContent = latency + ' ms';
+              labelEl.style.display = 'inline-block';
+              if (latency < 200) {
+                labelEl.style.background = '#d1fae5';
+                labelEl.style.color = '#059669';
+              } else if (latency < 600) {
+                labelEl.style.background = '#fef3c7';
+                labelEl.style.color = '#d97706';
+              } else {
+                labelEl.style.background = '#eef2ff';
+                labelEl.style.color = '#4f46e5';
+              }
+            }
+          }));
+        }
         const validLatencies = Object.entries(results).filter(([_, v]) => v !== null);
-        if (validLatencies.length === 0) return;
-
-        validLatencies.sort((a, b) => a[1] - b[1]);
-        const bestId = validLatencies[0][0];
-
+        let bestId;
+        if (validLatencies.length === 0) {
+          const randomIndex = Math.floor(Math.random() * lines.length);
+          bestId = lines[randomIndex].id;
+        } else {
+          validLatencies.sort((a, b) => a[1] - b[1]);
+          bestId = validLatencies[0][0];
+        }
         const bestCard = document.querySelector('.nav-item[data-line-id="' + bestId + '"]');
         const tag = document.querySelector('.tag-recommend[data-tag-for="' + bestId + '"]');
         if (bestCard && tag) {
@@ -514,12 +461,12 @@
           tag.style.display = 'inline-block';
         }
       }
-
-      window.addEventListener('load', () => {
-        setTimeout(runTests, 300);
-      });
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(runTests, 50));
+      } else {
+        setTimeout(runTests, 50);
+      }
     })();
   </script>
 </body>
-
 </html>

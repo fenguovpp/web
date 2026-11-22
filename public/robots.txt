@@ -1,0 +1,14 @@
+# robots.txt for Bing, Google and all major web crawlers
+User-agent: *
+Allow: /
+
+# Specifically ensure Bingbot and BingPreview have full access
+User-agent: bingbot
+Allow: /
+
+User-agent: BingPreview
+Allow: /
+
+# Sitemap locations (CDN domain & Netlify origin)
+Sitemap: https://xx.vppn.top/sitemap.xml
+Sitemap: https://dxfg.netlify.app/sitemap.xml
