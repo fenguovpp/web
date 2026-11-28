@@ -6,7 +6,7 @@
   "outputDirectory": "public",
   "cleanUrls": true,
   "trailingSlash": false,
-  "regions": ["sfo1"],
+  "regions": ["hkg1"],
   "headers": [
     {
       "source": "/(.*)",
