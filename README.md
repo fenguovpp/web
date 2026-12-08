@@ -26,19 +26,51 @@
 ```text
 .
 ├── public/                      # 站点根目录（三平台统一发布）
-│   ├── index.html               # 首页：下单通道
-│   ├── course.html              # 使用教程
-│   └── img/                     # 教程截图
+│   ├── index.html               # 首页：下单通道与延迟测速
+│   ├── course.html              # 使用教程与客户端下载
+│   ├── robots.txt               # 搜索引擎爬虫规则（主域名）
+│   ├── sitemap.xml              # 站点地图（https://xx.vppn.top/）
+│   ├── js/
+│   │   └── disable-devtool.js   # 教程页防调试脚本
+│   └── img/                     # 轻量化 WebP 教程截图与图标
 ├── cdn/
 │   └── origin.example.json      # CDN 回源 Vercel 配置模板 / 上线清单
 ├── package.json                 # 本地预览与空构建脚本
-├── vercel.json                  # Vercel（output = public，region = sfo1）
+├── vercel.json                  # Vercel（output = public，region = hkg1）
 ├── netlify.toml                 # Netlify（publish = public）
-├── firebase.json                # Firebase Hosting
-├── .firebaserc                  # Firebase 项目绑定
+├── firebase.json                # Firebase Hosting（cleanUrls = true）
+├── .firebaserc                  # Firebase 项目绑定（dxfg / dxfgvpp）
 └── .github/workflows/
     └── firebase.yml             # 推送 master 自动部署 Firebase
 ```
+
+---
+
+## 仓库同步与推送目标（防遗漏清单）
+
+每次修改代码、线路或教程后，需同步推送到以下 **2 个 Git 仓库**：
+
+| 仓库 | 目标分支 | 对应账号 (`gh`) | 用途说明 |
+|------|----------|-----------------|----------|
+| `https://github.com/fenguovpp/web.git` | `main` | `fenguovpp` | 主仓库（Vercel / Netlify / CDN 回源部署） |
+| `https://github.com/suxayii/QRcode.git` | `master` | `suxayii` | 推送 `master` 自动触发 `.github/workflows/firebase.yml` 部署到 Firebase Hosting（`dxfg` / `dxfgvpp`） |
+
+### 推送命令示例
+
+```bash
+# 1. 推送到主仓库（fenguovpp/web -> main）
+gh auth switch --user fenguovpp
+git push origin main
+
+# 2. 同步推送到 Firebase 绑定仓库（suxayii/QRcode -> master）
+# 注意：两个仓库提交历史独立，如未配置为同一历史，请在 QRcode 克隆目录增量同步后推送
+gh auth switch --user suxayii
+git push https://github.com/suxayii/QRcode.git HEAD:master
+```
+
+> **注意**：
+> - `firebase.yml` 仅监听 `master` 分支；推送到 `fenguovpp/web` 的 `main` 分支不会自动触发 Firebase 部署，需在 GitHub Actions 手动 `workflow_dispatch`，或以 `suxayii/QRcode` 的 `master` 推送为准。
+> - `robots.txt`、`sitemap.xml` 与 HTML `canonical` 当前固定指向 `https://xx.vppn.top/`，若某仓库绑定了独立域名请按需调整。
 
 ---
 
