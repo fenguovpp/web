@@ -29,3 +29,15 @@
   [headers.values]
     Cache-Control = "public, max-age=604800, s-maxage=2592000, stale-while-revalidate=86400"
     CDN-Cache-Control = "public, s-maxage=2592000, stale-while-revalidate=86400"
+
+[[headers]]
+  for = "/robots.txt"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+    CDN-Cache-Control = "public, s-maxage=3600, stale-while-revalidate=300"
+
+[[headers]]
+  for = "/sitemap.xml"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+    CDN-Cache-Control = "public, s-maxage=3600, stale-while-revalidate=300"

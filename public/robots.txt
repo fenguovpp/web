@@ -9,6 +9,5 @@ Allow: /
 User-agent: BingPreview
 Allow: /
 
-# Sitemap locations (CDN domain & Netlify origin)
+# Sitemap for canonical URLs
 Sitemap: https://xx.vppn.top/sitemap.xml
-Sitemap: https://dxfg.netlify.app/sitemap.xml
