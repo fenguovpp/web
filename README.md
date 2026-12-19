@@ -25,22 +25,28 @@
 
 ```text
 .
-├── public/                      # 站点根目录（三平台统一发布）
+├── public/                      # 站点根目录（多平台统一发布）
 │   ├── index.html               # 首页：下单通道与延迟测速
 │   ├── course.html              # 使用教程与客户端下载
 │   ├── robots.txt               # 搜索引擎爬虫规则（主域名）
 │   ├── sitemap.xml              # 站点地图（https://xx.vppn.top/）
+│   ├── _headers                 # Cloudflare Workers Static Assets 缓存策略
+│   ├── staticwebapp.config.json # Azure Static Web Apps 路由与缓存配置
 │   ├── js/
 │   │   └── disable-devtool.js   # 教程页防调试脚本
 │   └── img/                     # 轻量化 WebP 教程截图与图标
 ├── cdn/
 │   └── origin.example.json      # CDN 回源 Vercel 配置模板 / 上线清单
+├── cf-worker.js                 # Cloudflare Worker 入口（UA 拦截与资源响应头）
+├── cloudflare.config.ts         # Cloudflare Workers 部署配置
+├── deploy-cf.sh                 # 整理 public/ 到 dist/ 并执行 cf deploy
 ├── package.json                 # 本地预览与空构建脚本
 ├── vercel.json                  # Vercel（output = public，region = hkg1）
 ├── netlify.toml                 # Netlify（publish = public）
 ├── firebase.json                # Firebase Hosting（cleanUrls = true）
 ├── .firebaserc                  # Firebase 项目绑定（dxfg / dxfgvpp）
 └── .github/workflows/
+    ├── azure-static-web-apps.yml # 推送 main 自动部署 Azure Static Web Apps
     └── firebase.yml             # 推送 master 自动部署 Firebase
 ```
 
@@ -48,27 +54,33 @@
 
 ## 仓库同步与推送目标（防遗漏清单）
 
-每次修改代码、线路或教程后，需同步推送到以下 **2 个 Git 仓库**：
+每次修改代码、线路或教程后，需同步推送到以下 **3 个 Git 仓库**：
 
-| 仓库 | 目标分支 | 对应账号 (`gh`) | 用途说明 |
-|------|----------|-----------------|----------|
-| `https://github.com/fenguovpp/web.git` | `main` | `fenguovpp` | 主仓库（Vercel / Netlify / CDN 回源部署） |
-| `https://github.com/suxayii/QRcode.git` | `master` | `suxayii` | 推送 `master` 自动触发 `.github/workflows/firebase.yml` 部署到 Firebase Hosting（`dxfg` / `dxfgvpp`） |
+| 仓库 | 目标分支 | 对应账号 (`gh`) | 发布目录 | 用途说明 |
+|------|----------|-----------------|----------|----------|
+| `https://github.com/womingxiaozu/QRcode.git` | `main` | `womingxiaozu` | 根目录 `.` | 根目录版（Netlify / EdgeOne / Cloudflare Workers / Azure Static Web Apps） |
+| `https://github.com/fenguovpp/web.git` | `main` | `fenguovpp` | `public/` | `public/` 版主仓库（Vercel / Netlify / CDN 回源 / Cloudflare / Azure） |
+| `https://github.com/suxayii/QRcode.git` | `master` | `suxayii` | `public/` | `public/` 版，推送 `master` 自动触发 `.github/workflows/firebase.yml` 部署到 Firebase Hosting（`dxfg` / `dxfgvpp`） |
 
 ### 推送命令示例
 
 ```bash
-# 1. 推送到主仓库（fenguovpp/web -> main）
+# 1. 推送到 womingxiaozu/QRcode（根目录结构 -> main）
+gh auth switch --user womingxiaozu
+git push origin main
+
+# 2. 推送到主仓库 fenguovpp/web（public/ 结构 -> main）
 gh auth switch --user fenguovpp
 git push origin main
 
-# 2. 同步推送到 Firebase 绑定仓库（suxayii/QRcode -> master）
-# 注意：两个仓库提交历史独立，如未配置为同一历史，请在 QRcode 克隆目录增量同步后推送
+# 3. 同步推送到 Firebase 绑定仓库 suxayii/QRcode（public/ 结构 -> master）
+# 注意：各仓库提交历史独立，请在对应克隆目录增量同步后推送
 gh auth switch --user suxayii
-git push https://github.com/suxayii/QRcode.git HEAD:master
+git push origin master
 ```
 
 > **注意**：
+> - `womingxiaozu/QRcode` 使用仓库根目录 `.` 作为发布目录，而 `fenguovpp/web` 与 `suxayii/QRcode` 使用 `public/` 作为发布目录；跨仓库同步页面或静态资源时请注意目录映射（以及 `deploy-cf.sh`、`azure-static-web-apps.yml` 中的路径差异）。
 > - `firebase.yml` 仅监听 `master` 分支；推送到 `fenguovpp/web` 的 `main` 分支不会自动触发 Firebase 部署，需在 GitHub Actions 手动 `workflow_dispatch`，或以 `suxayii/QRcode` 的 `master` 推送为准。
 > - `robots.txt`、`sitemap.xml` 与 HTML `canonical` 当前固定指向 `https://xx.vppn.top/`，若某仓库绑定了独立域名请按需调整。
 
